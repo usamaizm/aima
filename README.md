@@ -4,7 +4,7 @@ AIMA is an experimental project for exploring modular AI architecture and the co
 
 ## Current status
 
-The default executable is a small, deterministic C integration prototype. It demonstrates module boundaries and data flow only; it does not train a model, perform real image recognition, provide natural-language understanding, or demonstrate artificial general intelligence.
+The default executable is a small, deterministic C11 integration prototype. It demonstrates module boundaries, explicit data flow, and a bounded self-improvement loop only; it does not train a model, perform real image recognition, provide natural-language understanding, or demonstrate artificial general intelligence.
 
 The repository also contains earlier experiments and module sketches. Treat them as research material unless they are included in the supported build and covered by tests.
 
@@ -19,15 +19,33 @@ make test
 make clean
 ```
 
+## What the prototype does
+
+Each iteration runs the same deterministic pipeline:
+
+```
+environment -> vision -> reasoning -> language
+                   learning <- observes every stage
+```
+
+- **Environment:** generates a reproducible sample observation. No clock, seed, or external input is involved.
+- **Vision:** turns the observation into image dimensions and a detected-object count.
+- **Reasoning:** accumulates detected objects into an inspectable knowledge base and counts inferences.
+- **Language:** generates a report from the observation text and reasoning state, tracking vocabulary and token counts.
+- **Learning:** scores the knowledge gained in the cycle and updates its learning rate. The loop stops when the retry budget is exhausted or progress stalls, so a run always terminates and always produces identical output.
+
+This is architecture demonstration code, not a model. Every value is computed so that integration behavior is reproducible and testable.
+
 ## Architecture direction
 
-- **Learning:** maintain explicit learning-state metadata.
+- **Learning:** maintain explicit learning-state metadata and a bounded improvement loop.
 - **Reasoning:** transform observations into inspectable knowledge updates.
 - **Vision:** define an interface for image and visual-feature inputs.
-- **Language:** define an interface for text inputs and outputs.
+- **Language:** generate output from the reasoning state through a small, testable interface.
 - **Coordination:** keep module contracts explicit so implementations can be replaced independently.
+- **Determinism:** keep sample data and feedback computed rather than random.
 
-The current executable uses deterministic sample data so that integration behavior is reproducible. Real model, sensor, and dataset integrations are future work.
+Real model, sensor, and dataset integrations are future work.
 
 ## Development principles
 
