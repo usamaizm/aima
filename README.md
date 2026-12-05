@@ -1,5 +1,7 @@
 # AIMA
 
+[![AIMA CI](https://github.com/usamaizm/aima/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/usamaizm/aima/actions/workflows/ci.yml)
+
 AIMA is an experimental project for exploring modular AI architecture and the coordination of learning, reasoning, vision, and language components.
 
 ## Current status
