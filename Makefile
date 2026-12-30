@@ -9,6 +9,7 @@ $(TARGET): main.c
 	$(CC) $(CFLAGS) main.c -o $@
 
 test: $(TARGET)
+	$(CC) $(CFLAGS) -I. -fsyntax-only tests/header_check.c
 	@set -eu; first=$$(mktemp); second=$$(mktemp); \
 	trap 'rm -f "$$first" "$$second"' EXIT HUP INT TERM; \
 	./$(TARGET) > "$$first"; \
